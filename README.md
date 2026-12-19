@@ -1,13 +1,15 @@
 # Task Manager
 
-Internal task management backend built with FastAPI, SQLAlchemy, SQLite, and Pydantic.
+Internal task management backend built with FastAPI, SQLAlchemy's async SQLite driver, and Pydantic.
 
 ## Features
 
 - Create, list, retrieve, update, and delete employee tasks.
 - Persist tasks in SQLite across application restarts.
+- Use non-blocking async request and database functions.
 - Validate required and blank titles.
 - Return meaningful not-found and validation errors.
+- Support pagination and completed-task filtering.
 - Interactive Swagger/ReDoc API documentation.
 
 ## Requirements
@@ -48,7 +50,10 @@ The API is available at `http://127.0.0.1:8000`.
 | `GET` | `/tasks` | List tasks |
 | `GET` | `/tasks/{task_id}` | Retrieve a task |
 | `PUT` | `/tasks/{task_id}` | Update supplied task fields |
+| `PATCH` | `/tasks/{task_id}` | Partially update supplied task fields |
 | `DELETE` | `/tasks/{task_id}` | Delete a task |
+
+List tasks with `?limit=100&offset=0&completed=true` (or `completed=false`). Limits are capped at 1,000.
 
 Create/update payload examples:
 

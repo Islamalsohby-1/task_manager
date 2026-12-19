@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -33,5 +35,7 @@ class TaskUpdate(BaseModel):
 class TaskRead(TaskCreate):
     id: int
     completed: bool = False
+    created_at: datetime
+    updated_at: datetime
 
     model_config = {"from_attributes": True}

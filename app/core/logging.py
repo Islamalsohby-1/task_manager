@@ -6,4 +6,6 @@ def configure_logging() -> logging.Logger:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
-    return logging.getLogger("task_manager")
+    logger = logging.getLogger("task_manager")
+    logger.setLevel(logging.INFO)
+    return logger
